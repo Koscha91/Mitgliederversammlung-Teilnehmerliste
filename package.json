@@ -1,0 +1,19 @@
+{
+  "scripts": {
+    "build": "npm run build:ts && npm run build:css",
+    "build:ts": "tsc",
+    "build:scss": "sass --load-path=node_modules src/scss/style.scss dist/css/styles.css --no-source-map",
+    "build:css": "npm run build:scss",
+    "dev": "concurrently --kill-others-on-fail \"npm:watch:ts\" \"npm:watch:scss\"",
+    "watch:ts": "tsc --watch --preserveWatchOutput",
+    "watch:scss": "sass --load-path=node_modules --watch src/scss/style.scss:dist/css/styles.css --no-source-map"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "sass": "^1.108.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8"
+  }
+}
