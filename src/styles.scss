@@ -1,0 +1,12 @@
+// 1. Bootstrap-Variablen überschreiben (MUSS vor dem Bootstrap-Import stehen)
+// $primary: #1b5e20;
+// $border-radius: .5rem;
+
+// 2. Bootstrap aus dem SCSS-Quelltext laden
+@import "bootstrap/scss/bootstrap";
+
+// 3. Eigene Styles – werden nach Bootstrap geladen und können es überschreiben.
+
+button{
+    
+}

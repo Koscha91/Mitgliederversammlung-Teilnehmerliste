@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>mitgliederliste</title>
+    </head>
+    <body class="d-flex align-items-center min-vh-100">
+        <template id="single-project">
+            <li></li>
+        </template>
+        <div class="container border" id="app">
+            <div>
+                <h3>Mitglied hinzufügen:</h3>
+                <form id="form-add" class="d-flex flex-row column-gap-4">
+                    <div class="flex-grow-1">
+                        <label for="firstName">Vorname</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="firstName"
+                            id="firstName"
+                            placeholder="Vornamen eingeben"
+                            required />
+                    </div>
+                    <div class="flex-grow-1">
+                        <label for="lastName">Nachname</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="lastName"
+                            id="lastName"
+                            placeholder="Nachnamen eingeben"
+                            required />
+                    </div>
+
+                    <fieldset>
+                        <legend class="form-label fs-6 mb-0">Mitglied</legend>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="isMember"
+                                id="isMemberYes"
+                                value="ja"
+                                required />
+                            <label class="form-check-label" for="isMemberYes">
+                                Ja
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="isMember"
+                                id="isMemberNo"
+                                value="nein" />
+                            <label class="form-check-label" for="isMemberNo">
+                                Nein
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="form-label fs-6 mb-0">
+                            Wahlberechtigt
+                        </legend>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="voteRight"
+                                id="voteRightYes"
+                                value="ja"                                
+                                disabled />
+                            <label class="form-check-label" for="voteRightYes">
+                                Ja
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="voteRight"
+                                id="voteRightNo"
+                                value="nein"
+                                disabled />
+                            <label class="form-check-label" for="voteRightNo">
+                                Nein
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary align-self-center">
+                        Hinzufügen
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
