@@ -150,6 +150,7 @@ formEl.addEventListener('submit', (event) => {
     addParticipant(formData);
 
     formEl.reset();
+    handleVoteRadiosByMember(true);
 });
 
 clearBtnEl.addEventListener('click', clearParticipantsTable);
