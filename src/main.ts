@@ -1,5 +1,13 @@
 import 'bootstrap';
 import './styles.scss';
+import {
+    getParticipantStats,
+    isDuplicate,
+    participantFromFormData,
+    sortParticipants,
+    type Participant,
+} from './participant';
+import { clearParticipants, loadParticipants, saveParticipants } from './participantStorage';
 
 // define form elements
 const formEl = document.getElementById('form-add') as HTMLFormElement;
@@ -9,15 +17,30 @@ const formEl = document.getElementById('form-add') as HTMLFormElement;
 // const radioElIsMemberYes = document.getElementById('isMemberYes') as HTMLInputElement;
 // const radioElIsMemberNo = document.getElementById('isMemberNo') as HTMLInputElement;
 
-const radioElVoteRightYes = document.getElementById('voteRightYes') as HTMLInputElement;
-const radioElVoteRightNo = document.getElementById('voteRightNo') as HTMLInputElement;
+const radioElVoteRightYes = document.getElementById(
+    'voteRightYes',
+) as HTMLInputElement;
+const radioElVoteRightNo = document.getElementById(
+    'voteRightNo',
+) as HTMLInputElement;
 
-const participantTBodyEl = document.querySelector('#participant-list tbody') as HTMLTableSectionElement;
+const participantTBodyEl = document.querySelector(
+    '#participant-list tbody',
+) as HTMLTableSectionElement;
 
-const singleParticipantTemplate = document.getElementById('single-participant') as HTMLTemplateElement;
+const singleParticipantTemplate = document.getElementById(
+    'single-participant',
+) as HTMLTemplateElement;
 
 const clearBtnEl = document.getElementById('btn-clear') as HTMLButtonElement;
-const openClearModalBtnEl = document.getElementById('btn-open-clear-modal') as HTMLButtonElement;
+const openClearModalBtnEl = document.getElementById(
+    'btn-open-clear-modal',
+) as HTMLButtonElement;
+
+// stats elements
+const statsTotalEl = document.getElementById("statsTotal") as HTMLSpanElement;
+const statsMemberEl = document.getElementById("statsMembers") as HTMLSpanElement;
+const statsVotersEl = document.getElementById("statsVoters") as HTMLSpanElement;
 
 // for testing
 // firstNameEl.value = 'Fritz';
@@ -25,14 +48,7 @@ const openClearModalBtnEl = document.getElementById('btn-open-clear-modal') as H
 // radioElIsMemberYes.checked = true;
 // radioElVoteRightYes.checked = true;
 
-type Participant = {
-    firstName: string;
-    lastName: string;
-    isMember: boolean;
-    voteRight: boolean;
-};
-
-const participants: Participant[] = JSON.parse(localStorage.getItem('participants') ?? '[]');
+const participants: Participant[] = loadParticipants();
 
 /** enable or disable vote radios by is participant radio change
  *
@@ -61,72 +77,64 @@ function handleVoteRadiosByMember(isMember: boolean): void {
 }
 
 function addParticipant(formData: FormData) {
-    const newParticipant: Participant = {
-        firstName: String(formData.get('firstName')).trim(),
-        lastName: String(formData.get('lastName')).trim(),
-        isMember: formData.get('isMember') === 'true',
-        voteRight: formData.get('voteRight') === 'true',
-    };
+    const newParticipant: Participant = participantFromFormData(formData);
 
-    if (
-        participants.some((participant) => {
-            return (
-                participant.firstName.toLocaleLowerCase() === newParticipant.firstName.toLocaleLowerCase() &&
-                participant.lastName.toLocaleLowerCase() === newParticipant.lastName.toLocaleLowerCase()
-            );
-        })
-    ) {
-        alert('Teilnehmer wurde bereits angelegt! Erneutes Anlegen nicht möglich.');
+    if (isDuplicate(participants, newParticipant)) {
+        alert(
+            'Teilnehmer wurde bereits angelegt! Erneutes Anlegen nicht möglich.',
+        );
         return;
     }
 
     participants.push(newParticipant);
 
+    // write participants to local storage
+    saveParticipants(participants);
+
     renderParticipants();
 }
 
-function sortParticipants(): void {
-    participants.sort(
-        (a, b) =>
-            a.lastName.localeCompare(b.lastName, 'de') ||
-            a.firstName.localeCompare(b.firstName, 'de'),
-    );
-
-    return;
-}
-
 function renderParticipants(): void {
-    sortParticipants();
+    const sortedParticipants = sortParticipants(participants);
 
     // remove all participant from table
     participantTBodyEl.replaceChildren();
 
     // add participants to table in right order
-    participants.forEach((participant) => {
-        const newParticipantRowEl = singleParticipantTemplate.content.cloneNode(true) as DocumentFragment;
+    sortedParticipants.forEach((participant) => {
+        const newParticipantRowEl = singleParticipantTemplate.content.cloneNode(
+            true,
+        ) as DocumentFragment;
 
-        newParticipantRowEl.querySelector('.firstName')!.textContent = participant.firstName;
-        newParticipantRowEl.querySelector('.lastName')!.textContent = participant.lastName;
-        newParticipantRowEl.querySelector('.isMember')!.textContent = participant.isMember ? 'Ja' : 'Nein';
-        newParticipantRowEl.querySelector('.voteRight')!.textContent = participant.voteRight ? 'Ja' : 'Nein';
+        newParticipantRowEl.querySelector('.firstName')!.textContent =
+            participant.firstName;
+        newParticipantRowEl.querySelector('.lastName')!.textContent =
+            participant.lastName;
+        newParticipantRowEl.querySelector('.isMember')!.textContent =
+            participant.isMember ? 'Ja' : 'Nein';
+        newParticipantRowEl.querySelector('.voteRight')!.textContent =
+            participant.voteRight ? 'Ja' : 'Nein';
 
         participantTBodyEl.append(newParticipantRowEl);
     });
 
-    // write participants to local storage
-    localStorage.setItem('participants', JSON.stringify(participants));
-
-    if(participants.length){
+    if (participants.length) {
         openClearModalBtnEl.disabled = false;
-    }
-    else{
+    } else {
         openClearModalBtnEl.disabled = true;
     }
+
+    // render participant stats
+    const participantStats = getParticipantStats(participants);
+
+    statsTotalEl.textContent = String(participantStats.total);
+    statsMemberEl.textContent = String(participantStats.members);
+    statsVotersEl.textContent = String(participantStats.voters);    
 }
 
 function clearParticipantsTable() {
     participants.length = 0; // because of const for participants
-    localStorage.removeItem('participants');
+    clearParticipants();
     renderParticipants();
 }
 

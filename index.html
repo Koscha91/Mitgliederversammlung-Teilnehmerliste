@@ -25,7 +25,9 @@
 
                     <form id="form-add" class="row g-3 align-items-end">
                         <div class="col-lg">
-                            <label for="firstName" class="form-label">Vorname</label>
+                            <label for="firstName" class="form-label"
+                                >Vorname</label
+                            >
                             <input
                                 type="text"
                                 class="form-control"
@@ -37,7 +39,9 @@
                         </div>
 
                         <div class="col-lg">
-                            <label for="lastName" class="form-label">Nachname</label>
+                            <label for="lastName" class="form-label"
+                                >Nachname</label
+                            >
                             <input
                                 type="text"
                                 class="form-control"
@@ -59,7 +63,11 @@
                                     value="true"
                                     required
                                 />
-                                <label class="form-check-label" for="isMemberYes">Ja</label>
+                                <label
+                                    class="form-check-label"
+                                    for="isMemberYes"
+                                    >Ja</label
+                                >
                             </div>
                             <div class="form-check form-check-inline">
                                 <input
@@ -69,12 +77,16 @@
                                     id="isMemberNo"
                                     value="false"
                                 />
-                                <label class="form-check-label" for="isMemberNo">Nein</label>
+                                <label class="form-check-label" for="isMemberNo"
+                                    >Nein</label
+                                >
                             </div>
                         </fieldset>
 
                         <fieldset class="col-6 col-lg-auto">
-                            <legend class="form-label fs-6">Wahlberechtigt</legend>
+                            <legend class="form-label fs-6">
+                                Wahlberechtigt
+                            </legend>
                             <div class="form-check form-check-inline">
                                 <input
                                     class="form-check-input"
@@ -82,8 +94,13 @@
                                     name="voteRight"
                                     id="voteRightYes"
                                     value="true"
+                                    disabled
                                 />
-                                <label class="form-check-label" for="voteRightYes">Ja</label>
+                                <label
+                                    class="form-check-label"
+                                    for="voteRightYes"
+                                    >Ja</label
+                                >
                             </div>
                             <div class="form-check form-check-inline">
                                 <input
@@ -92,13 +109,20 @@
                                     name="voteRight"
                                     id="voteRightNo"
                                     value="false"
+                                    disabled
                                 />
-                                <label class="form-check-label" for="voteRightNo">Nein</label>
+                                <label
+                                    class="form-check-label"
+                                    for="voteRightNo"
+                                    >Nein</label
+                                >
                             </div>
                         </fieldset>
 
                         <div class="col-12 col-lg-auto">
-                            <button type="submit" class="btn btn-primary w-100">Hinzufügen</button>
+                            <button type="submit" class="btn btn-primary w-100">
+                                Hinzufügen
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -106,9 +130,19 @@
 
             <section id="participant-list" class="card shadow-sm">
                 <div class="card-body">
-                    <h2 class="h5 card-title mb-3">Anwesende Teilnehmer</h2>
+                    <div class="d-flex gap-3 align-items-center mb-3">
+                        <h2 class="h5 card-title mb-0">
+                            Anwesende Teilnehmer (<span id="statsTotal"></span>)
+                        </h2>
+                        <div class="stats">
+                            Mitglieder: <span id="statsMembers"></span> |
+                            Wahlberechtigt: <span id="statsVoters"></span>
+                        </div>
+                    </div>
                     <div class="table-responsive">
-                        <table class="table table-striped table-hover align-middle mb-0">
+                        <table
+                            class="table table-striped table-hover align-middle mb-0"
+                        >
                             <thead>
                                 <tr>
                                     <th scope="col">Nachname</th>
@@ -156,10 +190,11 @@
                         ></button>
                     </div>
                     <div class="modal-body">
-                        Bist du sicher, dass die Tabelle der anwesenden Teilnehmer geleert werden
-                        soll? <br />Diese Aktion kann nicht rückgängig gemacht werden!
+                        Bist du sicher, dass die Tabelle der anwesenden
+                        Teilnehmer geleert werden soll? <br />Diese Aktion kann
+                        nicht rückgängig gemacht werden!
                     </div>
-                    <div class="modal-footer">                        
+                    <div class="modal-footer">
                         <button
                             type="button"
                             class="btn btn-danger"
