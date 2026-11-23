@@ -25,6 +25,21 @@ export function isDuplicate(
     });
 }
 
+export function isParticipant(value: unknown): value is Participant {
+    return (
+        typeof value === 'object' &&
+        value !== null &&
+        'firstName' in value &&
+        typeof value.firstName === 'string' &&
+        'lastName' in value &&
+        typeof value.lastName === 'string' &&
+        'isMember' in value &&
+        typeof value.isMember === 'boolean' &&
+        'voteRight' in value &&
+        typeof value.voteRight === 'boolean'
+    );
+}
+
 export function getParticipantStats(list: Participant[]): ParticipantStats {
     return {
         total: list.length,

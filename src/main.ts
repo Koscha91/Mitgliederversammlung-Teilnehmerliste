@@ -7,40 +7,54 @@ import {
     sortParticipants,
     type Participant,
 } from './participant';
-import { clearParticipants, loadParticipants, saveParticipants } from './participantStorage';
+import {
+    clearParticipants,
+    loadParticipants,
+    saveParticipants,
+} from './participantStorage';
+
+function getElementById<T extends HTMLElement>(
+    id: string,
+    type: new () => T,
+): T {
+    const el = document.getElementById(id);
+
+    if (!(el instanceof type)) {
+        throw new Error(`Element #${id} fehlt oder ist kein ${type.name}`);
+    }
+    return el;
+}
 
 // define form elements
-const formEl = document.getElementById('form-add') as HTMLFormElement;
+const formEl = getElementById('form-add', HTMLFormElement);
 
 // const firstNameEl = document.getElementById('firstName') as HTMLInputElement;
 // const lastNameEl = document.getElementById('lastName') as HTMLInputElement;
 // const radioElIsMemberYes = document.getElementById('isMemberYes') as HTMLInputElement;
 // const radioElIsMemberNo = document.getElementById('isMemberNo') as HTMLInputElement;
 
-const radioElVoteRightYes = document.getElementById(
-    'voteRightYes',
-) as HTMLInputElement;
-const radioElVoteRightNo = document.getElementById(
-    'voteRightNo',
-) as HTMLInputElement;
+const radioElVoteRightYes = getElementById('voteRightYes', HTMLInputElement);
+const radioElVoteRightNo = getElementById('voteRightNo', HTMLInputElement);
 
 const participantTBodyEl = document.querySelector(
     '#participant-list tbody',
 ) as HTMLTableSectionElement;
 
-const singleParticipantTemplate = document.getElementById(
+const singleParticipantTemplate = getElementById(
     'single-participant',
-) as HTMLTemplateElement;
+    HTMLTemplateElement,
+);
 
-const clearBtnEl = document.getElementById('btn-clear') as HTMLButtonElement;
-const openClearModalBtnEl = document.getElementById(
+const clearBtnEl = getElementById('btn-clear', HTMLButtonElement);
+const openClearModalBtnEl = getElementById(
     'btn-open-clear-modal',
-) as HTMLButtonElement;
+    HTMLButtonElement,
+);
 
 // stats elements
-const statsTotalEl = document.getElementById("statsTotal") as HTMLSpanElement;
-const statsMemberEl = document.getElementById("statsMembers") as HTMLSpanElement;
-const statsVotersEl = document.getElementById("statsVoters") as HTMLSpanElement;
+const statsTotalEl = getElementById('statsTotal', HTMLSpanElement);
+const statsMemberEl = getElementById('statsMembers', HTMLSpanElement);
+const statsVotersEl = getElementById('statsVoters', HTMLSpanElement);
 
 // for testing
 // firstNameEl.value = 'Fritz';
@@ -52,8 +66,7 @@ const participants: Participant[] = loadParticipants();
 
 /** enable or disable vote radios by is participant radio change
  *
- * @param isMember
- * @returns null
+ * @param isMember 
  */
 function handleVoteRadiosByMember(isMember: boolean): void {
     if (!isMember) {
@@ -102,9 +115,14 @@ function renderParticipants(): void {
 
     // add participants to table in right order
     sortedParticipants.forEach((participant) => {
-        const newParticipantRowEl = singleParticipantTemplate.content.cloneNode(
+        // const newParticipantRowEl = singleParticipantTemplate.content.cloneNode(
+        //     true,
+        // ) as DocumentFragment;
+
+        const newParticipantRowEl = document.importNode(
+            singleParticipantTemplate.content,
             true,
-        ) as DocumentFragment;
+        );
 
         newParticipantRowEl.querySelector('.firstName')!.textContent =
             participant.firstName;
@@ -129,7 +147,7 @@ function renderParticipants(): void {
 
     statsTotalEl.textContent = String(participantStats.total);
     statsMemberEl.textContent = String(participantStats.members);
-    statsVotersEl.textContent = String(participantStats.voters);    
+    statsVotersEl.textContent = String(participantStats.voters);
 }
 
 function clearParticipantsTable() {

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import {
     getParticipantStats,
     isDuplicate,
+    isParticipant,
     participantFromFormData,
     sortParticipants,
     type Participant,
@@ -146,8 +147,41 @@ describe('isDuplicate', () => {
     });
 });
 
+describe('isParticipant', () => {
+    test('Kein Teilnehmer-Objekt übergeben.', () => {
+        expect(isParticipant('test')).toBe(false);
+        expect(isParticipant(null)).toBe(false);
+        expect(isParticipant({ irgendeinobject: 'value' })).toBe(false);
+    });
+
+    test('Gültiger Teilnehmer.', () => {
+        expect(
+            isParticipant({
+                firstName: 'Anna',
+                lastName: 'Schmidt',
+                isMember: true,
+                voteRight: false,
+            }),
+        ).toBe(true);
+    });
+
+    test('Ungültiger Teilnehmer.', () => {
+        expect(
+            isParticipant({
+                firstName: 'Anna',
+                lastName: 'Schmidt',
+                isMember: true,
+                voteRight: "ja",
+            }),
+        ).toBe(false);
+    });
+});
+
 describe('getParticipantStats', () => {
-    function makeParticipant(isMember: boolean, voteRight: boolean): Participant {
+    function makeParticipant(
+        isMember: boolean,
+        voteRight: boolean,
+    ): Participant {
         return { firstName: 'Anna', lastName: 'Schmidt', isMember, voteRight };
     }
 
@@ -159,11 +193,19 @@ describe('getParticipantStats', () => {
     ];
 
     test('leere Liste ergibt überall 0', () => {
-        expect(getParticipantStats([])).toEqual({ total: 0, members: 0, voters: 0 });
+        expect(getParticipantStats([])).toEqual({
+            total: 0,
+            members: 0,
+            voters: 0,
+        });
     });
 
     test('zählt Teilnehmer, Mitglieder und Wahlberechtigte', () => {
-        expect(getParticipantStats(mixedList)).toEqual({ total: 4, members: 3, voters: 2 });
+        expect(getParticipantStats(mixedList)).toEqual({
+            total: 4,
+            members: 3,
+            voters: 2,
+        });
     });
 
     test('Nichtmitglied mit voteRight zählt nicht als wahlberechtigt', () => {
@@ -173,7 +215,10 @@ describe('getParticipantStats', () => {
     });
 
     test('voters <= members <= total', () => {
-        const stats = getParticipantStats([...mixedList, makeParticipant(false, true)]);
+        const stats = getParticipantStats([
+            ...mixedList,
+            makeParticipant(false, true),
+        ]);
 
         expect(stats.voters).toBeLessThanOrEqual(stats.members);
         expect(stats.members).toBeLessThanOrEqual(stats.total);
@@ -192,31 +237,58 @@ describe('sortParticipants', () => {
     }
 
     test('sortiert nach Nachname', () => {
-        const list = [makeParticipant('Anna', 'Zander'), makeParticipant('Ben', 'Adler')];
+        const list = [
+            makeParticipant('Anna', 'Zander'),
+            makeParticipant('Ben', 'Adler'),
+        ];
 
-        expect(names(sortParticipants(list))).toEqual(['Adler, Ben', 'Zander, Anna']);
+        expect(names(sortParticipants(list))).toEqual([
+            'Adler, Ben',
+            'Zander, Anna',
+        ]);
     });
 
     test('bei gleichem Nachnamen nach Vorname', () => {
-        const list = [makeParticipant('Zoe', 'Huber'), makeParticipant('Anna', 'Huber')];
+        const list = [
+            makeParticipant('Zoe', 'Huber'),
+            makeParticipant('Anna', 'Huber'),
+        ];
 
-        expect(names(sortParticipants(list))).toEqual(['Huber, Anna', 'Huber, Zoe']);
+        expect(names(sortParticipants(list))).toEqual([
+            'Huber, Anna',
+            'Huber, Zoe',
+        ]);
     });
 
     test('Nachname hat Vorrang vor Vorname', () => {
-        const list = [makeParticipant('Anna', 'Zander'), makeParticipant('Zoe', 'Adler')];
+        const list = [
+            makeParticipant('Anna', 'Zander'),
+            makeParticipant('Zoe', 'Adler'),
+        ];
 
-        expect(names(sortParticipants(list))).toEqual(['Adler, Zoe', 'Zander, Anna']);
+        expect(names(sortParticipants(list))).toEqual([
+            'Adler, Zoe',
+            'Zander, Anna',
+        ]);
     });
 
     test('sortiert Umlaute richtig ein', () => {
-        const list = [makeParticipant('Anna', 'Bauer'), makeParticipant('Anna', 'Ärger')];
+        const list = [
+            makeParticipant('Anna', 'Bauer'),
+            makeParticipant('Anna', 'Ärger'),
+        ];
 
-        expect(names(sortParticipants(list))).toEqual(['Ärger, Anna', 'Bauer, Anna']);
+        expect(names(sortParticipants(list))).toEqual([
+            'Ärger, Anna',
+            'Bauer, Anna',
+        ]);
     });
 
     test('verändert das Original-Array nicht', () => {
-        const list = [makeParticipant('Anna', 'Zander'), makeParticipant('Ben', 'Adler')];
+        const list = [
+            makeParticipant('Anna', 'Zander'),
+            makeParticipant('Ben', 'Adler'),
+        ];
 
         sortParticipants(list);
 
