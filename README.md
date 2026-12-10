@@ -42,5 +42,5 @@ npm run build     # Tests, Typprüfung und Build
  
 ## Entstehung
  
-Eigenes Projekt aus meiner Weiterbildung Frontend-Entwicklung (2026), entstanden aus einem echten Bedarf bei unserer Vereinsversammlung. Den Code habe ich selbst geschrieben. KI habe ich für Fragen, einzelne Styling-Anpassungen, den GitHub-Actions-Workflow, Code-Reviews und die Planung der nächsten Schritte genutzt. Den Arbeitsverlauf dokumentiert [FORTSCHRITT.md](FORTSCHRITT.md), geplante Schritte stehen in [TODO.md](TODO.md).
+Eigenes Projekt aus meiner Weiterbildung Frontend-Entwicklung (2026), entstanden aus einem echten Bedarf bei unserer Vereinsversammlung. Den Code habe ich selbst geschrieben. KI habe ich für Fragen, einzelne Styling-Anpassungen, den GitHub-Actions-Workflow, Code-Reviews und die Planung der nächsten Schritte genutzt. Geplante Schritte stehen in [TODO.md](TODO.md).
  
