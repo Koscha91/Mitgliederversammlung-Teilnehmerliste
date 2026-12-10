@@ -28,11 +28,6 @@ function getElementById<T extends HTMLElement>(
 // define form elements
 const formEl = getElementById('form-add', HTMLFormElement);
 
-// const firstNameEl = document.getElementById('firstName') as HTMLInputElement;
-// const lastNameEl = document.getElementById('lastName') as HTMLInputElement;
-// const radioElIsMemberYes = document.getElementById('isMemberYes') as HTMLInputElement;
-// const radioElIsMemberNo = document.getElementById('isMemberNo') as HTMLInputElement;
-
 const radioElVoteRightYes = getElementById('voteRightYes', HTMLInputElement);
 const radioElVoteRightNo = getElementById('voteRightNo', HTMLInputElement);
 
@@ -56,17 +51,11 @@ const statsTotalEl = getElementById('statsTotal', HTMLSpanElement);
 const statsMemberEl = getElementById('statsMembers', HTMLSpanElement);
 const statsVotersEl = getElementById('statsVoters', HTMLSpanElement);
 
-// for testing
-// firstNameEl.value = 'Fritz';
-// lastNameEl.value = 'Huber';
-// radioElIsMemberYes.checked = true;
-// radioElVoteRightYes.checked = true;
-
 const participants: Participant[] = loadParticipants();
 
 /** enable or disable vote radios by is participant radio change
  *
- * @param isMember 
+ * @param isMember
  */
 function handleVoteRadiosByMember(isMember: boolean): void {
     if (!isMember) {
@@ -82,7 +71,6 @@ function handleVoteRadiosByMember(isMember: boolean): void {
     radioElVoteRightYes.disabled = false;
     radioElVoteRightYes.required = true;
     radioElVoteRightNo.disabled = false;
-
     radioElVoteRightYes.checked = false;
     radioElVoteRightNo.checked = false;
 
@@ -115,10 +103,6 @@ function renderParticipants(): void {
 
     // add participants to table in right order
     sortedParticipants.forEach((participant) => {
-        // const newParticipantRowEl = singleParticipantTemplate.content.cloneNode(
-        //     true,
-        // ) as DocumentFragment;
-
         const newParticipantRowEl = document.importNode(
             singleParticipantTemplate.content,
             true,
@@ -170,9 +154,7 @@ formEl.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const formData = new FormData(formEl);
-
-    console.table([...formData.entries()]);
-
+    
     addParticipant(formData);
 
     formEl.reset();

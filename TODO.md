@@ -11,13 +11,13 @@
 
 ## main.ts aufräumen
 - [x] `getElementById(...) as …` absichern (Hilfsfunktion, die bei fehlendem Element einen klaren Fehler wirft)
-- [ ] auskommentierten Testcode (Zeile 15–18, 45–49) und `console.table` entfernen
+- [x] auskommentierten Testcode und `console.table` entfernen
 - [x] JSDoc bei `handleVoteRadiosByMember` korrigieren (`@returns null` → weg)
 
 ## participant.ts
 - [ ] `participantFromFormData`: fehlendes Feld ergibt `"null"` → mit `??` beheben (erst Test, dann Fix)
 - [ ] Tests für `isDuplicate`: `false`-Fälle („Andere Personen“) in einzelne Tests aufteilen, ggf. `makeParticipant`-Factory nutzen
-- [ ] Tippfehler im Testnamen „Teilnehmers“
+- [x] Tippfehler im Testnamen „Teilnehmers“
 
 ## Nächste Ausbaustufen
 - [ ] Observer Pattern: Store, bei dem sich Tabelle, Statistik und Storage anmelden

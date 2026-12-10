@@ -59,7 +59,7 @@ describe('isDuplicate', () => {
         },
     ];
 
-    test('Teilnehmers, welcher exakt so in Liste bereits vorhanden ist.', () => {
+    test('Teilnehmer, welcher exakt so in Liste bereits vorhanden ist.', () => {
         expect(
             isDuplicate(participantList, {
                 firstName: 'Konrad',
