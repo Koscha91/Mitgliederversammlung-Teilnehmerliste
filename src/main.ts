@@ -27,6 +27,7 @@ function getElementById<T extends HTMLElement>(
 
 // define form elements
 const formEl = getElementById('form-add', HTMLFormElement);
+const inputElFirstName = getElementById('firstName', HTMLInputElement);
 
 const radioElVoteRightYes = getElementById('voteRightYes', HTMLInputElement);
 const radioElVoteRightNo = getElementById('voteRightNo', HTMLInputElement);
@@ -154,11 +155,13 @@ formEl.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const formData = new FormData(formEl);
-    
+
     addParticipant(formData);
 
     formEl.reset();
     handleVoteRadiosByMember(true);
+
+    inputElFirstName.focus();
 });
 
 clearBtnEl.addEventListener('click', clearParticipantsTable);
