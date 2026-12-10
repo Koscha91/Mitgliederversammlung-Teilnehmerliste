@@ -1,6 +1,8 @@
 # Teilnehmerliste für Mitgliederversammlungen
  
 ![Tests](https://github.com/Koscha91/Mitgliederversammlung-Teilnehmerliste/actions/workflows/test.yml/badge.svg)
+
+**[Live-Demo ausprobieren](https://koscha91.github.io/Mitgliederversammlung-Teilnehmerliste/)**
  
 Kleine Webanwendung, mit der sich die Anwesenden einer Mitgliederversammlung am Eingang schnell erfassen lassen – mit laufender Übersicht, wie viele Mitglieder und Stimmberechtigte anwesend sind.
  
