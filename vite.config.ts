@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 import checker from 'vite-plugin-checker';
 
-export default defineConfig({  
+export default defineConfig({
+  // Pfad für GitHub Pages: https://koscha91.github.io/Mitgliederversammlung-Teilnehmerliste/
+  base: '/Mitgliederversammlung-Teilnehmerliste/',
   //plugins: [checker({ typescript: true })],
   css: {
     preprocessorOptions: {
